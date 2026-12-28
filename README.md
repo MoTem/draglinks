@@ -2,8 +2,6 @@
 
 <img src="icons/draglinks.svg" width="64" alt="DragLinks mouse and arrows">
 
-Select **memes & jokes**, drag left, and release to search Google Images for the whole phrase. Drag up to search the web instead. Your results open next to the current tab, so you can keep reading.
-
 A modern Firefox desktop fork of [Speedkore’s DragLinks](https://github.com/Speedkore/draglinks). Requires Firefox 140 or newer.
 
 ## Install
