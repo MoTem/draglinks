@@ -1,0 +1,27 @@
+* {box-sizing:border-box}
+:root {color-scheme:light dark; --accent:light-dark(#6241ce,#baa4ff);--line:light-dark(#dedee9,#454451);--panel:light-dark(white,#242430);accent-color:var(--accent)}
+body {margin:0;background:light-dark(#f6f6fb,#191922);color:light-dark(#222238,#f1efff);font:14px/1.5 system-ui}
+main {max-width:820px;margin:auto;padding:20px clamp(12px,4vw,32px) 36px}
+header,.row,.custom {display:flex;align-items:center;gap:12px;justify-content:space-between}
+header img {width:36px;height:36px}
+h1 {font-size:21px;margin:0 auto 0 0}
+h2 {font-size:17px;margin:24px 0 8px}
+p {opacity:.78;margin:6px 0 14px}
+section,details {background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:0 16px;margin-bottom:10px}
+.row,.custom {padding:12px 0;flex-wrap:wrap}
+.row+.row,.custom,form {border-top:1px solid var(--line)}
+.direction {display:grid;grid-template-columns:90px minmax(0,1fr) 128px}
+strong {color:var(--accent);font-size:18px;margin-right:10px}
+select,input,button {font:inherit;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px;min-width:0}
+input[type=checkbox] {width:17px;height:17px;vertical-align:middle}
+button,summary,select,input[type=checkbox] {cursor:pointer}
+summary,output {font-weight:600;color:var(--accent)}
+summary,form {padding:14px 0}
+form input {width:100%;margin:5px 0 10px}
+#submit {background:var(--accent);color:var(--panel);padding:8px 16px}
+.custom span {margin-right:auto;overflow-wrap:anywhere}
+#distance {vertical-align:middle;padding:0}
+#pixels {display:inline-block;width:48px}
+@media(max-width:560px){.direction {grid-template-columns:1fr auto}.direction select {grid-row:2;grid-column:1/-1}}
+
+a {color:var(--accent)}

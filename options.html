@@ -1,70 +1,45 @@
-<!DOCTYPE html>
-
-<html>
-  <head>
-    <meta charset="utf-8">
-    <style>
-        body { color: #666; }
-        h2 { color: #444; }
-        td, th { text-align: center;}
-        .query { width: 500px;}
-        .queryName { width: 100px;}
-        .queryName input, .query input {
-            outline: none;
-            display: block;
-            width: 100%;
-            padding: 7px;
-            border: none;
-            border-bottom: 1px solid #ddd;
-            background: transparent;
-            color: #444;
-        }
-    </style>
-  </head>
-
-<body>
-  <h2> Dragging selected text settings </h2>
-  <ul style="list-style-type:disc">
-      <li>Set the url including the {%text%} tag that will be replaced by the dragged text
-          <ul>
-              <li>Ex. https://translate.google.es/#en/es/{%text%}</li>
-              <li>Ex. https://www.google.com/search?q={%text%}</li>
-          </ul>
-      </li>
-      <li>Mark the background checkbox if you want to open the tab in background</li>
-      <li>Leave all query urls blank for disable dragging text</li>
-  </ul>
-  <table>
-      <tr> <th> Drag direction </th>  <th> Query name </th> <th> Query url </th> <th> Background tab </th> </tr>
-      <tr>
-          <td>Up</td>
-          <td class="queryName"><input type="text" id="upName" ></td>
-          <td class="query"><input type="text" id="up" ></td>
-          <td><input type="checkbox" id="bup"></td>
-      </tr>
-      <tr>
-          <td>Down</td>
-          <td class="queryName"><input type="text" id="downName" ></td>
-          <td class="query"><input type="text" id="down" ></td>
-          <td><input type="checkbox" id="bdown"></td>
-      </tr>
-      <tr>
-          <td>Left</td>
-          <td class="queryName"><input type="text" id="leftName" ></td>
-          <td class="query"><input type="text" id="left" ></td>  
-          <td><input type="checkbox" id="bleft"></td>
-      </tr>
-      <tr> <td>Right</td>
-          <td class="queryName"><input type="text" id="rightName" ></td>
-          <td class="query"><input type="text" id="right" ></td> 
-          <td><input type="checkbox" id="bright"></td>
-      </tr>
-  </table>
-  <h2> Dragging links settings </h2>
-  <p>  <input type="checkbox" id="drag_link_LR">  Drag links left and right, instead of up and down </p>
-  <p>  <input type="checkbox" id="drag_link_swap">  Swap foreground/background behavior </p>
-  <p>  <input type="checkbox" id="open_next_to_current">  Open tabs next to current one </p>
-  <script src="options.js"></script>
-</body>
-
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DragLinks 2.0 preferences</title>
+<link rel="stylesheet" href="options.css">
+<main>
+<header><img src="icons/draglinks.svg" alt=""><h1>DragLinks 2.0</h1><output id="status" role="status"></output></header>
+<h2>Text searches</h2>
+<p>Drag selected text in a direction to search. Background tabs keep you on the current page.</p>
+<section id="actions"></section>
+<details id="library">
+<summary>Manage custom search engines</summary>
+<div id="custom"></div>
+<form id="editor">
+<label>Engine name<input id="engine" required placeholder="Example Search"></label>
+<label>Search URL<input id="url" required placeholder="https://example.com/search?q={%text%}"></label>
+<p>Use <code>{%text%}</code> where the selected text belongs. Use HTTPS to keep search terms encrypted in transit.</p>
+<button id="submit">Add engine</button> <button type="reset" hidden id="cancel">Cancel</button>
+</form></details>
+<h2>Links &amp; images</h2>
+<section>
+<label class="row">Drag direction<select id="horizontal"><option value="false">Up / down</option><option value="true">Left / right</option></select></label>
+<label class="row">Swap foreground and background<input type="checkbox" id="swap"></label>
+<p id="mapping"></p>
+</section>
+<h2>General</h2>
+<section>
+<label class="row">Open tabs next to the current tab<input type="checkbox" id="adjacent"></label>
+<label class="row">Show a hint while dragging<input type="checkbox" id="hint"></label>
+<label class="row">Minimum drag distance <span><input type="range" min="4" max="60" id="distance"> <output id="pixels"></output></span></label>
+</section>
+<p>Settings stay in Firefox. Dropping text sends it to the chosen engine. DragLinks keeps no search history. Firefox may save the resulting URL in your browsing history.</p>
+<h2>Updates</h2>
+<section><p>Firefox normally checks GitHub daily. To change automatic installation, open the Details tab for DragLinks 2.0 in <code>about:addons</code> and set Allow automatic updates to On, Off or Default.</p>
+<p><a href="https://github.com/MoTem/draglinks/releases" target="_blank" rel="noreferrer">View releases on GitHub</a></p></section>
+</main>
+<template id="direction-row">
+  <div class="row direction"><label><strong></strong></label><select></select><label><input type="checkbox"> Background</label></div>
+</template>
+<template id="custom-row">
+  <div class="custom"><span></span><button>Edit</button><button>Remove</button></div>
+</template>
+<script src="gesture.js"></script><script src="core.js"></script><script src="options.js"></script>
 </html>

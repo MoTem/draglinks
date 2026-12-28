@@ -1,0 +1,17 @@
+{
+  "addons": {
+    "draglinks@motem.github.io": {
+      "updates": [
+        {
+          "version": "2.0.1",
+          "update_link": "https://github.com/MoTem/draglinks/releases/download/v2.0.1/draglinks-2.0.1.xpi",
+          "applications": {
+            "gecko": {
+              "strict_min_version": "140.0"
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,40 +1,48 @@
 {
-
-  "manifest_version": 2,
-  "name": "DragLinks",
-  "version": "1.11",
-
-  "description": "Drag links to open them in new foreground/background tab",
-
+  "manifest_version": 3,
+  "name": "DragLinks 2.0",
+  "version": "2.0.1",
+  "description": "Drag selected text to search, or drag links and images to open tabs.",
   "icons": {
-    "48": "icons/vertical-drag-48.png"
+    "48": "icons/draglinks.svg",
+    "96": "icons/draglinks.svg"
   },
-
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "draglinks@motem.github.io",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": {
+        "required": [
+          "searchTerms",
+          "websiteContent"
+        ]
+      },
+      "update_url": "https://github.com/MoTem/draglinks/releases/latest/download/updates.json"
+    }
+  },
+  "permissions": [
+    "storage"
+  ],
   "content_scripts": [
     {
-      "matches":["*://*/*","file:///*"],
-      "js": ["drag.js"],
-      "run_at": "document_start"
+      "matches": [
+        "https://*/*",
+        "http://*/*"
+      ],
+      "js": [
+        "gesture.js",
+        "drag.js"
+      ]
     }
   ],
-
-  "permissions": [
-    "tabs","storage"
-    ],
-
-    "background": {
-      "scripts": ["background-script.js"]
-    },
-
-  "applications": {
-    "gecko": {
-        "id": "sp33dk0r3@gmail.com"
-    }
-   },
-
-   "options_ui": {
-      "page": "options.html",
-      "browser_style": true
-    }
-
+  "background": {
+    "scripts": [
+      "gesture.js",
+      "core.js",
+      "background-script.js"
+    ]
+  },
+  "options_ui": {
+    "page": "options.html"
+  }
 }
