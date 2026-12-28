@@ -1,55 +1,54 @@
-# DragLinks 2.0
+# Draglinks Continued
 
-<img src="icons/draglinks.svg" width="64" alt="DragLinks mouse and arrows">
+**Drag selected text to search Google, DuckDuckGo, YouTube and more. Open links and images in new tabs with simple mouse gestures.**
 
-Drag selected text to search without leaving the page. Drag a link or image to open it in a foreground or background tab.
+[Firefox Add-ons](https://addons.mozilla.org/firefox/addon/draglinks-continued/) · [Download the signed GitHub edition](https://github.com/MoTem/draglinks/releases/latest) · [Release notes](RELEASE_NOTES.md)
 
-**[Download the signed Firefox add-on](https://github.com/MoTem/draglinks/releases/download/v2.0.1/draglinks-2.0.1.xpi)** · [What changed in 2.0.1](https://github.com/MoTem/draglinks/releases/tag/v2.0.1)
+Highlight a phrase and drag it left to find images, or drag it up to search Google in a background tab. Keep reading while your results open beside the current tab.
 
-A modern Firefox desktop fork of [Speedkore’s DragLinks](https://github.com/Speedkore/draglinks). Requires Firefox 140 or newer.
+Draglinks Continued is an independent update of the original [DragLinks by Speedkore](https://addons.mozilla.org/firefox/addon/draglinks/). MoTem maintains this [fork](https://github.com/Speedkore/draglinks) for Firefox desktop 140 and newer under [MPL 2.0](LICENSE).
 
-## Install
+![Search with a single drag. Text search preferences with four directions and background controls.](docs/search.png)
 
-1. Open the [latest release](https://github.com/MoTem/draglinks/releases/latest) in Firefox and select the signed `.xpi` asset. The source archives are for developers.
-2. If Firefox downloads the file, open `about:addons`, click the gear and choose **Install Add-on From File**. Select the XPI and review the permissions.
-3. Disable the original DragLinks to avoid duplicate tabs. This fork has its own ID, so settings from the original installation stay separate.
-4. Refresh an ordinary webpage and try a drag.
+## Four directions, four searches
 
-## Default gestures
+Choose a search engine for each direction. Pick Google, Google Images, DuckDuckGo, YouTube, Bing, Wikipedia, Brave Search or Reddit. Turn off unused directions and decide which results should open in the foreground. Searches preserve special characters including `&`, `+` and `#`.
 
-| Drag | Up | Down | Left | Right |
+| Default gesture | Up | Down | Left | Right |
 | --- | --- | --- | --- | --- |
 | Selected text | Google | Google | Google Images | Google |
-| Link or image | Background tab | Foreground tab | — | — |
+| Link or image | Background tab | Foreground tab | Off | Off |
 
-Drag at least 12 pixels along the relevant axis. Release inside the page to commit. Press Escape to cancel. Linked images open the link. Drops into editors, sites with custom drop handlers, embedded frames, local files and protected Firefox pages may not trigger a search.
+## Open links and images with a drag
 
-## Make it yours
+Drag a link up to open it in the background or down to switch to the new tab. Standalone images work too. If an image links somewhere, the gesture opens the link. Prefer horizontal gestures? Switch to left and right or reverse the tab behavior.
 
-Open **DragLinks 2.0 → Preferences** in `about:addons`. Assign Google, Google Images, DuckDuckGo, YouTube, Bing, Wikipedia, Brave Search or Reddit to each direction, or choose Disabled. Set background behavior separately for each search.
+![Link direction, tab placement, drag hints and distance controls](docs/tabs.png)
 
-Under **Manage custom search engines**, enter a name and a URL such as `https://www.youtube.com/results?search_query={%text%}`. The placeholder receives the encoded selection. Choose the new engine in a direction menu. Prefer HTTPS.
+Adjust the minimum drag distance from 4 to 60 pixels. The default is 12 pixels. Follow the on-screen hint, release inside the page to finish or press Escape to cancel. Editors, sites with custom drop handlers, embedded frames and protected Firefox pages may not support these gestures.
 
-Switch link gestures to left/right, reverse foreground behavior, hide hints or adjust the threshold from 4 to 60 pixels.
+## Add your own search engine
 
-### Preferences in dark mode
+In **Manage custom search engines**, enter a name and a search URL. Use `{%text%}` for the selected text. For example, enter `https://github.com/search?q={%text%}`, click **Add engine** and assign GitHub to a direction.
 
-[![DragLinks preferences with four search directions, background tabs, link controls and a 12-pixel drag threshold](docs/preferences.png)](docs/preferences.png)
+![Adding GitHub as a custom search engine](docs/custom.png)
 
-## Updates
+## Install and update
 
-Firefox checks the GitHub release feed about once a day by default. In **Details → Allow automatic updates**, choose **On**, **Off** or **Default**. Off prevents automatic installation. Firefox may still check for available versions. To check now, use the gear in `about:addons` and select **Check for Updates**.
+1. Choose one edition. The Firefox Add-ons edition gets updates through Mozilla. The GitHub edition gets signed updates from GitHub Releases. If you download the XPI, open `about:addons`, click the gear and choose **Install Add-on From File**.
+2. Disable Speedkore's original extension if installed to avoid duplicate tabs. It has a separate ID. Users updating from MoTem's DragLinks 2.0 keep their settings.
+3. Refresh open pages. In Firefox Add-ons Manager, open **Draglinks Continued** and choose **Preferences**.
 
-Only newer Mozilla-signed versions published to the stable release feed are eligible. Temporary installations do not test this update path.
+Firefox manages update checks. In **Details**, set **Allow automatic updates** to On, Off or Default. Off prevents automatic installation. Firefox may still check for updates.
 
 ## Privacy and permissions
 
-DragLinks listens for gestures on HTTP and HTTPS pages. It stores preferences locally and keeps no search log. A completed search sends the selected text to your chosen provider in the URL. Opening a link or image contacts its destination. These URLs can appear in Firefox history. Firefox contacts GitHub for updates. There is no telemetry, remote script or analytics service.
+Draglinks Continued uses access to ordinary HTTP and HTTPS pages to recognize drag gestures. Preferences and custom search templates stay in local Firefox storage. The extension keeps no search log, uses no analytics and sends no data to the maintainer.
+
+When you complete a text search, the selected text goes to the configured search provider in the URL. Opening a link or image contacts its destination. Firefox may retain these URLs in browsing history. Use trusted HTTPS templates and avoid searching confidential text.
 
 ## Development
 
-Load `manifest.json` from `about:debugging#/runtime/this-firefox` using **Load Temporary Add-on**. No build step or runtime dependencies. Test special characters, all directions, Escape, toolbar releases, editable targets and adjacent tabs. Temporary add-ons disappear after restart.
+Load `manifest.json` in `about:debugging#/runtime/this-firefox` as a temporary add-on. Run `node tests/test-draglinks.cjs`. No compilation or runtime libraries are needed.
 
-## Changes since 1.11
-
-Manifest V3, a responsive light/dark preferences page, reusable search templates, gesture hints, configurable thresholds and more reliable cancellation. Fixed a bug that cut off searches at the first ampersand (`&`). DragLinks now sends the full selection to the search engine. Searches also preserve `+` and `#`. The extension no longer requests the tabs permission or runs on local files.
+The repository manifest targets GitHub. The Firefox Add-ons package uses version 2.1.0 and omits `update_url`. The GitHub version is 2.1.1. Both packages contain the manifest, LICENSE, icons, and root JS, HTML and CSS files. Screenshots show the preferences UI in a local preview with example settings.

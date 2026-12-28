@@ -1,3 +1,15 @@
+# Draglinks Continued 2.1
+
+DragLinks 2.0 is now **Draglinks Continued**. This independent update of [Speedkore's original DragLinks](https://addons.mozilla.org/firefox/addon/draglinks/) keeps the existing MoTem add-on ID, preferences and gestures.
+
+- **Firefox Add-ons 2.1.0** introduces the public store edition with Mozilla updates.
+- **GitHub 2.1.1** keeps the signed GitHub update channel for existing installations.
+- The preferences page now credits Speedkore, links to the source and explains both update channels. No new permissions.
+
+## Try it
+
+Highlight text and drag left for Google Images. Drag a link up to keep reading or down to switch tabs. Open Preferences to assign eight built-in engines or your own search URLs, change tab placement and set the minimum drag distance. Searches preserve ampersands, plus signs and hash marks.
+
 # DragLinks 2.0.1
 
 DragLinks lets you drag selected text to search, or drag a link or image to open it in a new tab. This first release of the [MoTem fork](https://github.com/MoTem/draglinks) updates [Speedkore’s DragLinks 1.11](https://github.com/Speedkore/draglinks) for **Firefox desktop 140 and later**.

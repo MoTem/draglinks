@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "DragLinks 2.0",
-  "version": "2.0.1",
-  "description": "Drag selected text to search, or drag links and images to open tabs.",
+  "name": "Draglinks Continued",
+  "version": "2.1.1",
+  "description": "Drag selected text to search Google, DuckDuckGo, YouTube and more. Open links and images in new tabs with simple mouse gestures.",
   "icons": {
     "48": "icons/draglinks.svg",
     "96": "icons/draglinks.svg"

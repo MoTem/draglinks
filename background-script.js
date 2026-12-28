@@ -19,6 +19,6 @@ browser.runtime.onMessage.addListener(async (message, sender) => {
   } catch {
     settings = undefined;
     // Browser errors may include the full query.
-    console.warn("DragLinks 2.0 could not complete this gesture.");
+    console.warn("Draglinks Continued could not complete this gesture.");
   }
 });
