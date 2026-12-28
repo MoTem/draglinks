@@ -1,6 +1,6 @@
 ## DragLinks 2.0 · First release of the MoTem fork
 
-Select a phrase and drag it to search without leaving the page. Try dragging **memes & jokes** left for images or up for web results. The full phrase now reaches your search engine, including the ampersand.
+Fixed a bug that cut off searches at the first ampersand (`&`). DragLinks now sends the full selection to the search engine.
 
 - Assign eight built-in engines or your own search URLs to four directions.
 - Choose which searches open in the background and keep new tabs next to the current one.

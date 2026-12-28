@@ -44,4 +44,4 @@ Load `manifest.json` from `about:debugging#/runtime/this-firefox` using **Load T
 
 ## Changes since 1.11
 
-Manifest V3, a responsive light/dark preferences page, reusable search templates, gesture hints, configurable thresholds and more reliable cancellation. URL encoding preserves characters such as `&`, `+` and `#`. The extension no longer requests the tabs permission or runs on local files.
+Manifest V3, a responsive light/dark preferences page, reusable search templates, gesture hints, configurable thresholds and more reliable cancellation. Fixed a bug that cut off searches at the first ampersand (`&`). DragLinks now sends the full selection to the search engine. Searches also preserve `+` and `#`. The extension no longer requests the tabs permission or runs on local files.

@@ -9,7 +9,7 @@ let handler, pending, invalidate, reads=0, writes=0, encoded=0; const messages=[
 class Element {
   matches(selector) { return selector.includes("textarea"); }
 }
-const el = Object.assign(new Element(), {value:"memes & jokes",selectionStart:0,selectionEnd:13});
+const el = Object.assign(new Element(), {value:"alpha & omega",selectionStart:0,selectionEnd:13});
 const browser = {
   runtime:{id:"test",onMessage:{addListener(fn){handler=fn;}},
     sendMessage(msg){messages.push(structuredClone(msg));return pending=handler(msg,{id:"test",tab:{windowId:4,index:7}});}},
@@ -22,9 +22,9 @@ const context=vm.createContext({URL,browser,console,Element,AbortController,enco
 vm.runInContext(read("gesture.js"),context);
 const dl=vm.runInContext(read("core.js")+"\nDL",context);
 const config=dl.read({});
-const run=(dx,dy,value="memes & jokes",type="text",cfg=config)=>dl.resolve(cfg,{dx,dy,type,value});
+const run=(dx,dy,value="alpha & omega",type="text",cfg=config)=>dl.resolve(cfg,{dx,dy,type,value});
 for (const [x,y,d] of [[0,-24,"up"],[0,24,"down"],[-24,0,"left"],[24,0,"right"]]) {
-  for (const term of ["memes & jokes","C++ #1 & ?foo=💙","$& 100% 日本語"]) {
+  for (const term of ["alpha & omega","C++ #1 & ?foo=💙","$& 100% 日本語"]) {
     const a=run(x,y,term), url=new URL(a.url);
     assert.equal(a.dir,d);
     assert.equal(a.active,false);
@@ -62,7 +62,7 @@ setImmediate(async()=>{
   assert.equal(encoded,1); assert.equal(reads,1); assert.deepEqual(Object.keys(listeners),["dragstart"]); invalidate(); await browser.runtime.sendMessage({type:"preview"}); assert.equal(reads,2); assert.equal(opened.length,1);
   assert.equal(opened[0].index,8);
   assert.equal(opened[0].windowId,4);
-  assert.equal(opened[0].url,"https://www.google.com/search?q=memes%20%26%20jokes");
+  assert.equal(opened[0].url,"https://www.google.com/search?q=alpha%20%26%20omega");
   await browser.runtime.sendMessage({type:"text",dx:0,dy:30,value:"private",revision:"stale"});
   assert.equal(opened.length,1);
   assert.equal(dl.template("https://example.com/?q={%text%}"),true);
