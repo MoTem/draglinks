@@ -1,16 +1,44 @@
-## DragLinks 2.0 · First release of the MoTem fork
+# DragLinks 2.0.1
 
-Fixed a bug that cut off searches at the first ampersand (`&`). DragLinks now sends the full selection to the search engine.
+DragLinks lets you drag selected text to search, or drag a link or image to open it in a new tab. This first release of the [MoTem fork](https://github.com/MoTem/draglinks) updates [Speedkore’s DragLinks 1.11](https://github.com/Speedkore/draglinks) for **Firefox desktop 140 and later**.
 
-- Assign eight built-in engines or your own search URLs to four directions.
-- Choose which searches open in the background and keep new tabs next to the current one.
-- Preview the action while dragging, adjust the minimum distance and cancel with Escape. Releasing outside the page no longer triggers a DragLinks search.
-- Enjoy light and dark preferences, a new icon and a lighter Manifest V3 implementation with no local-file or tabs permission.
+**[Download the Mozilla-signed extension](https://github.com/MoTem/draglinks/releases/download/v2.0.1/draglinks-2.0.1.xpi)** · [View the settings screenshot](https://github.com/MoTem/draglinks/blob/master/docs/preferences.png)
 
-### Install and update
+If Firefox saves the XPI, open `about:addons` and choose **⚙ → Install Add-on From File**. If you used the original extension, disable it to avoid duplicate actions. This fork has a separate ID, so you’ll need to set up your preferences again.
 
-Use Firefox desktop 140 or newer. Select **draglinks-2.0.1.xpi** below. If saved to disk, use **Install Add-on From File** in the Firefox Add-ons Manager.
+### Fixes since 1.11
 
-This fork installs separately from Speedkore’s original extension. Disable the original to avoid duplicate actions and recreate any custom settings. Firefox normally checks GitHub daily. Control automatic installation in the extension’s **Details** tab.
+- **Complete search queries.** Fixed a bug that cut off searches at the first ampersand (`&`). Searches also preserve `+`, `#`, percent signs, emoji and non-Latin text.
+- **Accurate cancellation.** Press Escape or release over a toolbar or outside the page and DragLinks won’t open a tab. Only a drop inside the page completes the gesture.
+- **Fewer accidental searches.** Small movements below the threshold are ignored. Drops into editable fields and drop targets already handled by the page are left alone.
+- **Correct link targets.** Dragging a linked image opens its parent link. Standalone images open the image displayed on the page. Links work when a drag starts on a nested element.
+- **More reliable tab placement.** New tabs use the window and position of the tab where the drag started. Changing preferences during a drag cancels the outdated action.
 
-Some sites handle drops themselves. Firefox-protected pages, embedded frames and local files are outside the supported scope.
+### Search and gesture controls
+
+| Drag by default | Up | Down | Left | Right |
+| --- | --- | --- | --- | --- |
+| Selected text | Google | Google | Google Images | Google |
+| Link or image | Background tab | Foreground tab | — | — |
+
+Text searches open in adjacent background tabs by default. Open **DragLinks 2.0 → Preferences** in `about:addons` to customize them.
+
+- **Eight built-in engines.** Choose Google, Google Images, DuckDuckGo, YouTube, Bing, Wikipedia, Brave Search or Reddit. Each direction can use its own engine, open in the foreground or background, or be disabled.
+- **Reusable custom engines.** Add, edit or remove templates using `{%text%}`. Editing an engine updates every direction assigned to it. Invalid URLs and duplicates are rejected, and HTTP searches trigger a warning during setup.
+- **More text sources.** Drag selections from text areas and supported text, search, phone and URL fields. Password inputs are excluded.
+- **Adjustable sensitivity.** Choose a minimum drag distance from 4 to 60 pixels. The default is 12 pixels.
+- **Optional live hints.** Preview the search direction and engine or see whether a link will open in the foreground or background.
+- **Link and image controls.** Switch to left/right gestures, reverse foreground and background behavior, or turn off adjacent tab placement.
+- **Redesigned preferences.** A responsive layout, light and dark themes, a scalable icon and visible save status make settings easier to use.
+
+### Performance and privacy
+
+- Migrated to Manifest V3. Only one gesture listener stays active while idle. Preferences are loaded on demand and cached, and search URLs are built only on drop.
+- Removed the `tabs` permission and local-file access. DragLinks uses local storage for settings and runs on top-level HTTP and HTTPS pages.
+- No telemetry, remote scripts or extension search history. A completed search sends the selection to the chosen provider in the URL. Firefox may record that URL in browsing history.
+
+### Updates and compatibility
+
+Firefox normally checks GitHub daily for newer signed releases. Under **Details → Allow automatic updates**, choose **On**, **Off** or **Default**. Turning installation off may still allow update checks. Only the XPI is needed for installation. Firefox uses `updates.json` automatically.
+
+Gestures don’t run inside embedded frames, on protected Firefox pages or on local files. Sites that handle their own drag-and-drop may take priority.

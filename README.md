@@ -2,6 +2,10 @@
 
 <img src="icons/draglinks.svg" width="64" alt="DragLinks mouse and arrows">
 
+Drag selected text to search without leaving the page. Drag a link or image to open it in a foreground or background tab.
+
+**[Download the signed Firefox add-on](https://github.com/MoTem/draglinks/releases/download/v2.0.1/draglinks-2.0.1.xpi)** · [What changed in 2.0.1](https://github.com/MoTem/draglinks/releases/tag/v2.0.1)
+
 A modern Firefox desktop fork of [Speedkore’s DragLinks](https://github.com/Speedkore/draglinks). Requires Firefox 140 or newer.
 
 ## Install
@@ -27,6 +31,10 @@ Open **DragLinks 2.0 → Preferences** in `about:addons`. Assign Google, Google 
 Under **Manage custom search engines**, enter a name and a URL such as `https://www.youtube.com/results?search_query={%text%}`. The placeholder receives the encoded selection. Choose the new engine in a direction menu. Prefer HTTPS.
 
 Switch link gestures to left/right, reverse foreground behavior, hide hints or adjust the threshold from 4 to 60 pixels.
+
+### Preferences in dark mode
+
+[![DragLinks preferences with four search directions, background tabs, link controls and a 12-pixel drag threshold](docs/preferences.png)](docs/preferences.png)
 
 ## Updates
 
